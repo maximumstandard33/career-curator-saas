@@ -1,47 +1,77 @@
-# Career Curator SaaS
+# Career Curator
 
-A full-stack career operating system built with Next.js App Router, React, TypeScript, Tailwind CSS, and Supabase (Auth + PostgreSQL + Row-Level Security). The original static project in the repository root remains untouched.
+A personal job search, study log, and resume tracker built with Next.js, TypeScript, Tailwind CSS, and Supabase.
 
-## Features
+**Live app:** https://career-curator-saas.vercel.app/
 
-- **Protected User Accounts**: Email/password signup, sign-in, sign-out, and Next.js 16 `proxy.ts` route protection with Supabase SSR.
-- **Dashboard & Tasks**: Application funnel metrics, study progress, upcoming follow-ups, task creation/completion, and personalized coaching summaries.
-- **Job Pipeline Tracker**: Full status stages (`Saved`, `Applied`, `Assessment`, `Interview`, `Offer`, `Rejected`), edit/delete, search & filter, and CSV export.
-- **Study Tracker**: Log focused prep sessions across Frontend, DSA, Interview, Career Docs, and Product with subject totals.
-- **Resume Center**: Live resume editor, built-in frontend keyword readiness check, and clean print-to-PDF support.
-- **Career Coach**: Editable STAR & technical interview Q&A bank, personal notes, and built-in pipeline insights without paid external AI keys.
+I built this to replace messy spreadsheets and scattered notes while applying for frontend developer roles and internships. Every account gets private access to its own job pipeline, study sessions, tasks, resume draft, and interview prep backed by Supabase Row-Level Security.
 
-## Local Development
+---
+
+## Screenshots
+
+| Overview | Job Pipeline |
+| --- | --- |
+| ![Dashboard](./docs/screenshots/dashboard.png) | ![Jobs](./docs/screenshots/jobs.png) |
+
+| Study Log |
+| --- |
+| ![Study](./docs/screenshots/study.png) |
+
+---
+
+## What it does
+
+- **Auth & route protection** — Email signup/login via Supabase Auth, SSR cookie handling with `@supabase/ssr`, and Next.js 16 `proxy.ts` redirecting unauthenticated requests away from app routes.
+- **Dashboard & tasks** — Tracks application counts, interview/offer rates, weekly study progress, upcoming follow-ups, and daily tasks (`create`, `toggle`, `delete`).
+- **Job pipeline** — Manages applications across 6 stages (`Saved`, `Applied`, `Assessment`, `Interview`, `Offer`, `Rejected`) with search, status filtering, editing, and CSV export.
+- **Study log** — Records prep sessions across Frontend, DSA, Interview, and Career Docs with subject-wise totals.
+- **Resume editor & PDF export** — Live preview, completeness score, client-side frontend keyword checker (`React`, `TypeScript`, `Next.js`, etc.), and clean `@media print` styling for saving as PDF.
+- **Interview prep** — Editable STAR/technical Q&A bank, personal notes, and rule-based feedback driven by your own saved pipeline and resume data (no external AI API keys required).
+
+---
+
+## Tech stack
+
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- Tailwind CSS v4, Lucide icons
+- Supabase (Auth, PostgreSQL, Row-Level Security)
+- Vitest, React Testing Library, ESLint
+
+---
+
+## Running locally
+
+1. Clone and install dependencies:
+
+   ```bash
+   git clone https://github.com/maximumstandard33/career-curator-saas.git
+   cd career-curator-saas
+   npm install
+   ```
+
+2. Create `.env.local` in the project root:
+
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
+
+3. Run the SQL files in `supabase/migrations/` (`001` through `004`) inside your Supabase SQL Editor to set up the tables, auth trigger, grants, and RLS policies.
+
+4. Start the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+Open http://localhost:3000.
+
+---
+
+## Checks
 
 ```bash
-cd saas-app
-npm install
-cp .env.example .env.local
-```
-
-Add your Supabase URL and anon key to `.env.local`, then apply the SQL migrations in `supabase/migrations/` in order (`001`, `002`, `003`, `004`) via the Supabase SQL Editor.
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Deploying to Vercel
-
-1. Push the repository to GitHub (`.env.local` is gitignored via `saas-app/.gitignore`).
-2. Import the repository in **Vercel** and set **Root Directory** to `saas-app`.
-3. Add environment variables in Vercel Project Settings:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `NEXT_PUBLIC_APP_URL` (your deployed `https://...vercel.app` URL)
-4. In **Supabase → Authentication → URL Configuration**, set **Site URL** to your Vercel URL and add `https://your-app.vercel.app/**` to **Redirect URLs**.
-5. Deploy.
-
-## Scripts
-
-```bash
-npm run dev
 npm run lint
 npm run test
 npm run build
